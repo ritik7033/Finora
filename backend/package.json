@@ -11,6 +11,7 @@
     "test": "jest"
   },
   "dependencies": {
+    "@getbrevo/brevo": "^6.5.0",
     "axios": "^1.23.0",
     "bcryptjs": "^3.0.3",
     "body-parser": "^2.4.0",

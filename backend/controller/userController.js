@@ -3,7 +3,7 @@ const Usermodel = require("../model/Usermodel")
 const bcrypt = require("bcryptjs")
 const jwt_secret = process.env.JWT_SECRET;
 const crypto = require("node:crypto")
-const mailer = require("../utils/mailer")
+const mailer = require("../utils/brabo")
 
 
 
