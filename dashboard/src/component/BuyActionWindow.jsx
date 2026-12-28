@@ -10,9 +10,9 @@ const BuyActionWatch = ({ uid, price }) => {
   const [stockQuantity, setstockQuantity] = useState(1);
   const [stockPrice, setStockPrice] = useState(price);
 
-  const handleBuyClick =async () => {
+  const handleBuyClick = async () => {
     try {
-      const res= await axios.post("http://localhost:3002/neworder", {
+      const res = await axios.post("https://finora-ytdj.onrender.com/neworder", {
         name: uid,
         qty: stockQuantity,
         price: stockPrice,

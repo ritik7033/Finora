@@ -20,7 +20,7 @@ const Holding = () => {
   };
 
   useEffect(() => {
-    axios.get("http://localhost:3002/allholding", { withCredentials: true }).then((res) => {
+    axios.get("https://finora-ytdj.onrender.com/allholding", { withCredentials: true }).then((res) => {
       console.log("res.data")
       setAllHolding(res.data)
     }).catch((error) => {
@@ -31,7 +31,7 @@ const Holding = () => {
 
   const [IsHolding, setIsHolding] = useState([])
   useEffect(() => {
-    axios.get("http://localhost:3002/trending", {
+    axios.get("https://finora-ytdj.onrender.com/trending", {
       withCredentials: true
     }).then((res) => {
       const { top_gainers, top_losers } = res.data.trending_stocks

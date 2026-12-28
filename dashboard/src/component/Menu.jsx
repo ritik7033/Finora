@@ -18,7 +18,7 @@ const Menu = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3002/me", { withCredentials: true })
+      .get("https://finora-ytdj.onrender.com/me", { withCredentials: true })
       .then((res) => setUser(res.data.user))
       .catch(() => setUser(null));
   }, []);
@@ -29,7 +29,7 @@ const Menu = () => {
 
   const handleLogout = async () => {
     await axios.post(
-      "http://localhost:3002/logout",
+      "https://finora-ytdj.onrender.com/logout",
       {},
       { withCredentials: true }
     );

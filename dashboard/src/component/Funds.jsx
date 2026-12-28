@@ -17,14 +17,14 @@ const Funds = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3002/equity", { withCredentials: true })
+      .get("https://finora-ytdj.onrender.com/equity", { withCredentials: true })
       .then((res) => setEquity(res.data))
       .catch((error) => console.error(error));
   }, []);
 
   useEffect(() => {
     axios
-      .get("http://localhost:3002/allholding", { withCredentials: true })
+      .get("https://finora-ytdj.onrender.com/allholding", { withCredentials: true })
       .then((res) => setAllHolding(res.data))
       .catch((error) => console.error(error));
   }, []);

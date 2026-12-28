@@ -7,14 +7,14 @@ function Login() {
 
 
   const handleLogin = async () => {
-    await axios.post("http://localhost:3002/login", {
+    await axios.post("https://finora-ytdj.onrender.com/login", {
       email: isEmail,
       password: password,
     },
       {
         withCredentials: true
       })
-    window.location.href = "http://localhost:5174/"
+    window.location.href = "http://localhost:3002"
   }
 
 

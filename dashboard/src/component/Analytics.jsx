@@ -8,7 +8,7 @@ const Analytics = ({ uid }) => {
   const [isAnalytics, setisAnalytics] = useState([])
   useEffect(() => {
     const fetchData = async () => {
-      const res = await axios.get("http://localhost:3002/historical_data", {
+      const res = await axios.get("https://finora-ytdj.onrender.com/historical_data", {
         params: { company_name: uid },
         withCredentials: true
       });

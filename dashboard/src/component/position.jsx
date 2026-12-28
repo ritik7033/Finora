@@ -5,7 +5,7 @@ const Position = () => {
   const [Allposition, setAllPosition] = useState([])
 
   useEffect(() => {
-    axios.get("http://localhost:3002/allposition", {
+    axios.get("https://finora-ytdj.onrender.com/allposition", {
       withCredentials: true
     }).then((res) => {
       setAllPosition(res.data)
@@ -18,7 +18,7 @@ const Position = () => {
 
   const [liveStocks, setLiveStocks] = useState([]);
   useEffect(() => {
-    axios.get("http://localhost:3002/trending", {
+    axios.get("https://finora-ytdj.onrender.com/trending", {
       withCredentials: true
     }).then((res) => {
       const { top_gainers, top_losers } = res.data.trending_stocks

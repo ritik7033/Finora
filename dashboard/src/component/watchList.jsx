@@ -9,7 +9,7 @@ import axios from "axios"
 const WatchList = () => {
   const [IsWatchList, setIsWatchList] = useState([])
   useEffect(() => {
-    axios.get("http://localhost:3002/trending", {
+    axios.get("https://finora-ytdj.onrender.com/trending", {
       withCredentials: true
     }).then((res) => {
       console.log(res.data);
@@ -52,7 +52,7 @@ const WatchList = () => {
     if (text.length < 2) return;
 
     const timer = setTimeout(async () => {
-      const res = await axios.get("http://localhost:3002/industry_search", {
+      const res = await axios.get("https://finora-ytdj.onrender.com/industry_search", {
         params: { query: text },
         withCredentials: true,
       });
@@ -162,7 +162,7 @@ const WatchlistActions = ({ uid, price }) => {
           placement="top"
           arrow
           slots={{ transition: Grow }} >
-          <button  onClick={handleAnalyticsClick}><BarChartIcon className="icon" /></button>
+          <button onClick={handleAnalyticsClick}><BarChartIcon className="icon" /></button>
         </Tooltip>
         <Tooltip title="more"
           placement="top"

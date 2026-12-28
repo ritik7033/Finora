@@ -4,7 +4,7 @@ import { toast } from "react-hot-toast";
 const Order = () => {
   const [orderData, setOrderData] = useState([]);
   useEffect(() => {
-    axios.get("http://localhost:3002/order", {
+    axios.get("https://finora-ytdj.onrender.com/order", {
       withCredentials: true
     }).then((res) => {
       setOrderData(res.data)

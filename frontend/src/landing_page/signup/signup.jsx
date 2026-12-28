@@ -14,7 +14,7 @@ function SignUp() {
   const handleSignUp = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:3002/signup",
+        "https://finora-ytdj.onrender.com/signup",
         { name: isName, email: isEmail, password: password },
         { withCredentials: true }
       );
@@ -28,7 +28,7 @@ function SignUp() {
   const handleisVerify = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:3002/isverify",
+        "https://finora-ytdj.onrender.com/isverify",
         { email: isEmail, otp: otp },
         { withCredentials: true }
       );

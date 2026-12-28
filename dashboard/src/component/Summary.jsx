@@ -7,7 +7,7 @@ const Summary = () => {
   const [liveStocks, setLiveStocks] = useState([]);
   const [user, setUser] = useState("");
   useEffect(() => {
-    axios.get("http://localhost:3002/equity", {
+    axios.get("https://finora-ytdj.onrender.com/equity", {
       withCredentials: true
     }).then((res) => {
       setequity(res.data)
@@ -15,7 +15,7 @@ const Summary = () => {
   }, [])
 
   useEffect(() => {
-    axios.get("http://localhost:3002/allholding", { withCredentials: true }).then((res) => {
+    axios.get("https://finora-ytdj.onrender.com/allholding", { withCredentials: true }).then((res) => {
       console.log("res.data")
       setAllHolding(res.data)
     }).catch((error) => {
@@ -24,7 +24,7 @@ const Summary = () => {
   }, [])
 
   useEffect(() => {
-    axios.get("http://localhost:3002/trending", {
+    axios.get("https://finora-ytdj.onrender.com/trending", {
       withCredentials: true
     }).then((res) => {
       const { top_gainers, top_losers } = res.data.trending_stocks
@@ -33,7 +33,7 @@ const Summary = () => {
   }, [])
 
   useEffect(() => {
-    axios.get("http://localhost:3002/me", {
+    axios.get("https://finora-ytdj.onrender.com/me", {
       withCredentials: true
     }).then((res) => {
       setUser(res.data.user);

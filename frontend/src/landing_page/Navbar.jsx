@@ -7,7 +7,7 @@ function Navbar() {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3002/me", { withCredentials: true })
+      .get("https://finora-ytdj.onrender.com/me", { withCredentials: true })
       .then((res) => {
         setUser(res.data.user);
       })
