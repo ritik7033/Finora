@@ -7,14 +7,12 @@ function Login() {
 
 
   const handleLogin = async () => {
-    await axios.post("https://finora-ytdj.onrender.com/login", {
+    const res = await axios.post("https://finora-ytdj.onrender.com/login", {
       email: isEmail,
       password: password,
-    },
-      {
-        withCredentials: true
-      })
-    window.location.href = "https://finora-blue-beta.vercel.app/"
+    })
+    window.location.href =
+      "https://finora-blue-beta.vercel.app/?token=" + res.data.token
   }
 
 
