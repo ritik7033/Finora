@@ -7,12 +7,10 @@ function Login() {
 
 
 const handleLogin = async () => {
-  const API = import.meta.env.VITE_API_URL;
-  console.log("API URL:", API);
 
   try {
     const res = await axios.post(
-      `${API}/login`,
+      `${import.meta.env.VITE_API_URL}/login`,
       { email: isEmail, password },
       { withCredentials: true }
     );

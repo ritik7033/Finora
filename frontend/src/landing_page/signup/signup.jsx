@@ -33,7 +33,7 @@ function SignUp() {
   const handleisVerify = async () => {
     try {
       const res = await axios.post(
-        "import.env.VITE_API_URL/isverify",
+        `${import.meta.env.VITE_API_URL}/isverify`,
         { email: isEmail, otp: otp },
         { withCredentials: true }
       );
