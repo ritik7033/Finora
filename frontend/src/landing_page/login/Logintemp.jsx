@@ -14,7 +14,7 @@ function Login() {
       {
         withCredentials: true
       })
-    window.location.href = "http://localhost:3002"
+    window.location.href = "https://finora-blue-beta.vercel.app/"
   }
 
 

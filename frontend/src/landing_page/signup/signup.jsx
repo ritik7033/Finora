@@ -34,7 +34,7 @@ function SignUp() {
       );
       toaster.success(res?.data?.message || "Account verified.");
       setTimeout(() => {
-        window.location.href = "http://localhost:5174/";
+        window.location.href = "https://finora-blue-beta.vercel.app/";
       }, 1500);
     } catch (err) {
       toaster.error(err.response?.data?.message || err.message);
