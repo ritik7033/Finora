@@ -29,11 +29,11 @@ const Menu = () => {
 
   const handleLogout = async () => {
     await axios.post(
-      "import.env.VITE_API_URL/logout",
+      `${import.meta.env.VITE_API_URL}/logout`,
       {},
       { withCredentials: true }
     );
-    window.location.href = "http://localhost:5173/login";
+    window.location.href = "https://finora-rqlo.vercel.app/login";
   };
 
   return (
