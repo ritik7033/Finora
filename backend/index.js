@@ -16,7 +16,7 @@ const app = express();
 
 app.use(cookieParser())
 app.use(cors({
-  origin: ["https://finora-blue-beta.vercel.app/", "https://finora-rqlo.vercel.app/"],
+  origin: ["https://finora-blue-beta.vercel.app", "https://finora-rqlo.vercel.app"],
   credentials: true
 }));
 
