@@ -9,7 +9,7 @@ const WithdrawFund = () => {
   const [withdrawAmount, setwithdrawAmount] = useState()
   const handleWithdrawFund = async () => {
     try {
-      const res = await axios.post("https://finora-ytdj.onrender.com/withdraw", {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/withdraw`, {
         Amount: withdrawAmount
       }, {
         withCredentials: true

@@ -14,7 +14,7 @@ function SignUp() {
   const handleSignUp = async () => {
     try {
       const res = await axios.post(
-        "https://finora-ytdj.onrender.com/signup",
+        `${import.meta.env.VITE_API_URL}/signup`,
         { name: isName, email: isEmail, password: password },
         { withCredentials: true }
       );
@@ -28,7 +28,7 @@ function SignUp() {
   const handleisVerify = async () => {
     try {
       const res = await axios.post(
-        "https://finora-ytdj.onrender.com/isverify",
+        "import.env.VITE_API_URL/isverify",
         { email: isEmail, otp: otp },
         { withCredentials: true }
       );

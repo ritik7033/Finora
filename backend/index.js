@@ -17,7 +17,12 @@ app.set("trust proxy", 1);
 
 app.use(cookieParser())
 app.use(cors({
-  origin: ["https://finora-blue-beta.vercel.app", "https://finora-rqlo.vercel.app"],
+  origin: [
+    "https://finora-blue-beta.vercel.app",
+    "https://finora-rqlo.vercel.app",
+    "http://localhost:5173",
+    "http://localhost:5174"
+  ],
   credentials: true
 }));
 

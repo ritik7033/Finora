@@ -9,7 +9,7 @@ import axios from "axios"
 const WatchList = () => {
   const [IsWatchList, setIsWatchList] = useState([])
   useEffect(() => {
-    axios.get("https://finora-ytdj.onrender.com/trending", {
+    axios.get(`${import.meta.env.VITE_API_URL}/trending`, {
       withCredentials: true
     }).then((res) => {
       console.log(res.data);
@@ -52,7 +52,7 @@ const WatchList = () => {
     if (text.length < 2) return;
 
     const timer = setTimeout(async () => {
-      const res = await axios.get("https://finora-ytdj.onrender.com/industry_search", {
+      const res = await axios.get("import.env.VITE_API_URL/industry_search", {
         params: { query: text },
         withCredentials: true,
       });

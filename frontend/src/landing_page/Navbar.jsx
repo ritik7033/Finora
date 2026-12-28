@@ -7,7 +7,7 @@ function Navbar() {
 
   useEffect(() => {
     axios
-      .get("https://finora-ytdj.onrender.com/me", { withCredentials: true })
+      .get("import.env.VITE_API_URL/me", { withCredentials: true })
       .then((res) => {
         setUser(res.data.user);
       })

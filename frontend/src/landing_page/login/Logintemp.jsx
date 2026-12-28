@@ -6,14 +6,27 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
 
 
-  const handleLogin = async () => {
-    const res = await axios.post("https://finora-ytdj.onrender.com/login", {
-      email: isEmail,
-      password: password,
-    })
-    window.location.href =
-      "https://finora-blue-beta.vercel.app/?token=" + res.data.token
+const handleLogin = async () => {
+  const API = import.meta.env.VITE_API_URL;
+  console.log("API URL:", API);
+
+  try {
+    const res = await axios.post(
+      `${API}/login`,
+      { email: isEmail, password },
+      { withCredentials: true }
+    );
+
+    if (!res.data.token) {
+      alert("Login hua, lekin server ne token nahi bheja");
+      return;
+    }
+  window.location.href = `${import.meta.env.VITE_DASHBOARD_URL}/?token=${res.data.token}`;
+  } catch (err) {
+    console.log(err.config?.url, err.response?.status, err.response?.data);
+    alert(err.response?.data?.message || err.response?.data || err.message);
   }
+};
 
 
   return (

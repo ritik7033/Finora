@@ -17,19 +17,19 @@ const Funds = () => {
 
   useEffect(() => {
     axios
-      .get("https://finora-ytdj.onrender.com/equity", { withCredentials: true })
+      .get(`${import.meta.env.VITE_API_URL}/equity`, { withCredentials: true })
       .then((res) => setEquity(res.data))
       .catch((error) => console.error(error));
   }, []);
 
   useEffect(() => {
     axios
-      .get("https://finora-ytdj.onrender.com/allholding", { withCredentials: true })
+      .get(`${import.meta.env.VITE_API_URL}/allholding`, { withCredentials: true })
       .then((res) => setAllHolding(res.data))
       .catch((error) => console.error(error));
   }, []);
 
-  const available = Number(equity.Amount) || 0;
+  const available = Number(equity?.Amount) || 0;
   const usedMargin = allHolding.reduce(
     (total, stock) => total + stock.qty * stock.avg,
     0

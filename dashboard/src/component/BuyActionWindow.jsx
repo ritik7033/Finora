@@ -12,7 +12,7 @@ const BuyActionWatch = ({ uid, price }) => {
 
   const handleBuyClick = async () => {
     try {
-      const res = await axios.post("https://finora-ytdj.onrender.com/neworder", {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/neworder`, {
         name: uid,
         qty: stockQuantity,
         price: stockPrice,

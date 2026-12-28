@@ -7,7 +7,7 @@ const Summary = () => {
   const [liveStocks, setLiveStocks] = useState([]);
   const [user, setUser] = useState("");
   useEffect(() => {
-    axios.get("https://finora-ytdj.onrender.com/equity", {
+    axios.get(`${import.meta.env.VITE_API_URL}/equity`, {
       withCredentials: true
     }).then((res) => {
       setequity(res.data)
@@ -15,7 +15,7 @@ const Summary = () => {
   }, [])
 
   useEffect(() => {
-    axios.get("https://finora-ytdj.onrender.com/allholding", { withCredentials: true }).then((res) => {
+    axios.get(`${import.meta.env.VITE_API_URL}/allholding`, { withCredentials: true }).then((res) => {
       console.log("res.data")
       setAllHolding(res.data)
     }).catch((error) => {
@@ -24,7 +24,7 @@ const Summary = () => {
   }, [])
 
   useEffect(() => {
-    axios.get("https://finora-ytdj.onrender.com/trending", {
+    axios.get(`${import.meta.env.VITE_API_URL}/trending`, {
       withCredentials: true
     }).then((res) => {
       const { top_gainers, top_losers } = res.data.trending_stocks
@@ -33,7 +33,7 @@ const Summary = () => {
   }, [])
 
   useEffect(() => {
-    axios.get("https://finora-ytdj.onrender.com/me", {
+    axios.get(`${import.meta.env.VITE_API_URL}/me`, {
       withCredentials: true
     }).then((res) => {
       setUser(res.data.user);
@@ -48,7 +48,8 @@ const Summary = () => {
 
   const totalPnL = AllHolding.reduce((total, stock) => {
     const live = liveStocks.find(item => item.company_name === stock.name);
-    return total + (Number(live?.price) - stock.avg) * stock.qty;
+    const ltp = live?.price ? Number(live.price) : stock.avg;
+    return total + (ltp - stock.avg) * stock.qty;
   }, 0);
 
   const pnlPercent = usedMargin > 0 && Number.isFinite(totalPnL)
@@ -90,7 +91,12 @@ const Summary = () => {
         <p className="fs-6">Holdings({AllHolding.length})</p>
         <div className="d-flex h-80 pt-4">
           <div>
-            <h2 className="mt-5 fw-normal text-success">{pnlPercent === null ? "—" : `${pnlPercent.toFixed(2)}%`} <span style={{ fontSize: "12px" }}>{pnlPercent === null ? "—" : `${pnlPercent.toFixed(2)}%`}</span></h2>
+            <h2 className={`mt-5 fw-normal ${totalPnL < 0 ? "text-danger" : "text-success"}`}>
+              {totalPnL.toFixed(2)}{" "}
+              <span style={{ fontSize: "12px" }}>
+                {pnlPercent === null ? "—" : `${pnlPercent.toFixed(2)}%`}
+              </span>
+            </h2>
             <p className="text-muted mt-4">P&L</p>
 
           </div>

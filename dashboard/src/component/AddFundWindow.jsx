@@ -10,7 +10,7 @@ const AddFundWindow = () => {
   const [addAmount, setaddAmount] = useState()
   const handleAddFund = async () => {
     try {
-    const res =  await axios.post("https://finora-ytdj.onrender.com/fund", {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/fund`, {
         Amount: addAmount
       }, {
         withCredentials: true
