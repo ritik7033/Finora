@@ -1,0 +1,43 @@
+#SupportHero{
+  background-color: rgb(56, 126, 209);
+  color: white;
+}
+#SupportHero a{
+  color: white;
+  margin-left: 10px;
+}
+#SupportTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+#SupportWrapper input {
+  padding: 15px 20px;
+  border-radius: 5px;
+  width: 100%;
+  font-size: 18px;
+  margin-bottom: 20px;
+  border: 1px solid #ced4da;
+  box-sizing: border-box;
+  outline: none;
+}
+
+@media (max-width: 767px) {
+  #SupportTitle {
+    margin: 0;
+    padding: 15px;
+  }
+
+  #SupportWrapper h1 {
+    font-size: 24px !important;
+  }
+
+  #SupportHero .row {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+}
