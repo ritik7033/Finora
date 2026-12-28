@@ -74,7 +74,8 @@ module.exports.verifyOTPController = async (req, res) => {
     "token", token,
     {
       httpOnly: true,
-      sameSite: "lax",
+      sameSite: "none",
+      secure:true,
       maxAge: 7 * 24 * 60 * 60 * 1000
     }
   )
@@ -83,7 +84,11 @@ module.exports.verifyOTPController = async (req, res) => {
 
 //SignUp Controller
 module.exports.LogOutController = (req, res) => {
-  res.clearCookie("token");
+  res.clearCookie("token",{
+       sameSite: "none",
+       httpOnly:true,
+      secure:true
+  });
   return res.status(200).json({ message: "logout Sucessful" })
 }
 

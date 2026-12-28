@@ -13,6 +13,7 @@ const PortfolioRouter = require("./Routes/PortfolioRouter");
 const FundRouter = require("./Routes/fundRouter");
 const apiRouter = require("./Routes/apiRouter");
 const app = express();
+app.set("trust proxy", 1);
 
 app.use(cookieParser())
 app.use(cors({
