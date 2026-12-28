@@ -10,9 +10,11 @@ function SignUp() {
   const [otpSent, setOtpSent] = useState(false);
   const [otp, setOtp] = useState("")
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoading ,setisLoading]=useState(false);
 
   const handleSignUp = async () => {
     try {
+      setisLoading(true)
       const res = await axios.post(
         `${import.meta.env.VITE_API_URL}/signup`,
         { name: isName, email: isEmail, password: password },
@@ -21,7 +23,10 @@ function SignUp() {
       toaster.success(res?.data?.message || "OTP sent to your email.");
       setOtpSent(true);
     } catch (err) {
+      setisLoading(false)
       toaster.error(err.response?.data?.message || err.message);
+    }finally{
+      setisLoading(false)
     }
   };
 
@@ -81,15 +86,15 @@ function SignUp() {
                   </button>
                 </div>
 
-                <button type="button" className="btn btn-primary btn-lg w-100" onClick={handleSignUp}>
-                  {otpSent ? "Resend OTP" : "Get OTP"}
+                <button type="button" className="btn btn-primary btn-lg w-100" onClick={handleSignUp} >
+                  {isLoading?(<><span className="spiner-border spinner-border-sm"></span> Loading...</>):(otpSent?"Resend OTP":"Get OTP")}
                 </button>
 
                 {otpSent && (
                   <div className="mt-4">
                     <label htmlFor="OTP" className="form-label">Enter OTP</label>
                     <input id="OTP" name="OTP" type="text" inputMode="numeric" maxLength={6} className="form-control form-control-lg mb-3 text-center" placeholder="6-digit OTP" onChange={(e) => setOtp(e.target.value)} value={otp} />
-                    <button type="button" className="btn btn-success btn-lg w-100" onClick={handleisVerify}>Verify OTP</button>
+                    <button type="button" className="btn btn-success btn-lg w-100" onClick={handleisVerify} disabled={isLoading}>Verify OTP</button>
                   </div>
                 )}
               </form>
