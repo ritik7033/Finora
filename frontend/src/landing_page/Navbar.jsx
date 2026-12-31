@@ -49,7 +49,7 @@ function Navbar() {
                 </>
               ) : (
                 <li className="nav-item">
-                  <a className="nav-link active" href="http://localhost:5174/">
+                  <a className="nav-link active" href={import.meta.env.VITE_DASHBOARD_URL}>
                     Dashboard
                   </a>
                 </li>

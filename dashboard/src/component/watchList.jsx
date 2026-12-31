@@ -8,6 +8,7 @@ import axios from "axios"
 
 const WatchList = () => {
   const [IsWatchList, setIsWatchList] = useState([])
+  const [livePrice, setlivePrice] = useState({})
   useEffect(() => {
     axios.get(`${import.meta.env.VITE_API_URL}/trending`, {
       withCredentials: true
@@ -17,6 +18,26 @@ const WatchList = () => {
       setIsWatchList([...top_gainers.slice(0, 5), ...top_losers.slice(0, 5)])
     })
   }, [])
+
+  useEffect(() => {
+    const priceData = async () => {
+      for (const stocks of IsWatchList) {
+        const instrumentData = await axios.get(`${import.meta.env.VITE_API_URL}/instrument_key`, {
+          params: { name: stocks.company_name },
+          withCredentials: true
+        })
+        const instrument_key = instrumentData.data.instrumentkey?.[0]
+
+        const priceData = await axios.get(`${import.meta.env.VITE_API_URL}/last_price`, {
+          params: { key: instrument_key },
+          withCredentials: true
+        })
+
+        setlivePrice((prev) => ({ ...prev, [stocks.company_name]: priceData.data.last_price }))
+      }
+    }
+    priceData()
+  }, [IsWatchList])
 
   const labels = IsWatchList.map((subArray) => subArray["company_name"])
   const data = {
@@ -52,7 +73,7 @@ const WatchList = () => {
     if (text.length < 2) return;
 
     const timer = setTimeout(async () => {
-      const res = await axios.get("import.env.VITE_API_URL/industry_search", {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/industry_search`, {
         params: { query: text },
         withCredentials: true,
       });
@@ -91,7 +112,7 @@ const WatchList = () => {
               </li>
             ))
             : IsWatchList.map((stock, index) => (
-              <WatchlistItem stock={stock} key={index} />
+              <WatchlistItem stock={stock} livePrice={livePrice} key={index} />
             ))}
         </ul>
       </div>
@@ -102,7 +123,7 @@ const WatchList = () => {
 
 export default WatchList;
 
-const WatchlistItem = ({ stock }) => {
+const WatchlistItem = ({ stock, livePrice }) => {
   const [showWatchlistActions, setWatchlistActions] = useState(false);
   const handleMouseEnter = (e) => {
     setWatchlistActions(true);
@@ -112,6 +133,7 @@ const WatchlistItem = ({ stock }) => {
   }
 
   const isDown = parseFloat(stock.percent_change) < 0;
+  const currentPrice = livePrice?.[stock.company_name] ?? stock.price;
 
   return (
     <li onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseExit}>
@@ -122,10 +144,10 @@ const WatchlistItem = ({ stock }) => {
           {isDown ? (
             <KeyboardArrowDown className="down" />) : (<KeyboardArrowUp className="up" />)
           }
-          <span className="price">{stock.price}</span>
+          <span className="price">{currentPrice}</span>
         </div>
       </div>
-      {showWatchlistActions && < WatchlistActions uid={stock.company_name} price={stock.price} />}
+      {showWatchlistActions && <WatchlistActions uid={stock.company_name} price={currentPrice} />}
     </li>
   )
 }

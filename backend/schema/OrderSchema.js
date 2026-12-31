@@ -6,7 +6,11 @@ const OrderSchema = new Schema({
     qty: Number,
     price: Number,
     mode: String,
-
+    status: String,
+    createdAt: {
+        type: Date,
+        default: Date.now
+    }
 });
 
 module.exports = OrderSchema;

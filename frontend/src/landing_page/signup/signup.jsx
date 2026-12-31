@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useState } from "react";
 import toaster, { Toaster } from "react-hot-toast";
+import GoogloAuth from "../../controller/google_auth";
 
 
 function SignUp() {
@@ -10,7 +11,7 @@ function SignUp() {
   const [otpSent, setOtpSent] = useState(false);
   const [otp, setOtp] = useState("")
   const [showPassword, setShowPassword] = useState(false);
-  const [isLoading ,setisLoading]=useState(false);
+  const [isLoading, setisLoading] = useState(false);
 
   const handleSignUp = async () => {
     try {
@@ -25,10 +26,18 @@ function SignUp() {
     } catch (err) {
       setisLoading(false)
       toaster.error(err.response?.data?.message || err.message);
-    }finally{
+    } finally {
       setisLoading(false)
     }
   };
+
+  const googleverify = async (credentialResponse) => {
+   const res= await axios.post(`${import.meta.env.VITE_API_URL}/google/auth`,
+       {credential: credentialResponse.credential},
+      {withCredentials: true}
+    )
+    window.location.href=`${import.meta.env.VITE_DASHBOARD_URL}/?token=${res.data.token}`
+  }
 
   const handleisVerify = async () => {
     try {
@@ -87,7 +96,7 @@ function SignUp() {
                 </div>
 
                 <button type="button" className="btn btn-primary btn-lg w-100" onClick={handleSignUp} >
-                  {isLoading?(<><span className="spiner-border spinner-border-sm"></span> Loading...</>):(otpSent?"Resend OTP":"Get OTP")}
+                  {isLoading ? (<><span className="spiner-border spinner-border-sm"></span> Loading...</>) : (otpSent ? "Resend OTP" : "Get OTP")}
                 </button>
 
                 {otpSent && (
@@ -98,6 +107,17 @@ function SignUp() {
                   </div>
                 )}
               </form>
+              <div className="mt-4">
+                <div className="d-flex align-items-center gap-3 mb-3">
+                  <span className="flex-grow-1 border-top" aria-hidden="true" />
+                  <span className="small text-muted">OR</span>
+                  <span className="flex-grow-1 border-top" aria-hidden="true" />
+                </div>
+
+                <div className="d-flex justify-content-center">
+                  <GoogloAuth onSuccess={googleverify} />
+                </div>
+              </div>
               <p className="text-center text-muted mt-4 mb-0">Already have an account? <a href="/login">Log in</a></p>
             </div>
           </div>

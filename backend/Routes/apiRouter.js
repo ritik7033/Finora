@@ -10,4 +10,11 @@ router.route("/industry_search")
 router.route("/historical_data")
 .get(middleware,apiController.historicalData)
 
+router.route("/instrument_key")
+.get(apiController.instrumentKey)
+
+
+router.route("/last_price")
+.get(apiController.LastPrice)
+
 module.exports=router

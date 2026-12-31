@@ -167,7 +167,7 @@ body {
 
 @media (max-width: 768px) {
   .home-container {
-    flex-direction: column;
+    flex-direction: column-reverse;
     height: auto;
     overflow: visible;
   }
@@ -176,7 +176,7 @@ body {
     width: 100%;
     min-width: 0;
     border-right: none;
-    border-bottom: 1px solid #eee;
+    border-top: 1px solid #eee;
     overflow-y: visible;
   }
 
@@ -242,12 +242,17 @@ body {
 }
 
 .order-table th {
+
   font-size: 11px;
   font-weight: 400;
   color: #888;
   padding: 14px 12px;
   border-top: 1px solid #eee;
   border-bottom: 1px solid #eee;
+}
+.order-table{
+  max-height: 400px;
+  overflow-y: auto;
 }
 
 .order-table td {
@@ -353,10 +358,12 @@ body {
 }
 
 .order_btn {
-  height: 30px;
-  width: 100px;
-  background-color: #4184f3;
+  height: 40px;
+  width: 150px;
+  background-color: #16894A;
   color: white;
+  border-radius: 8px;
+  outline: none;
   border-radius: 3px;
   display: flex;
   justify-content: center;
@@ -399,3 +406,154 @@ body {
   visibility: visible;
 }
 
+.position-change {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 8px;
+  background-color: #f1f5f9;
+}
+
+.day_net {
+  min-width: 52px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #64748b;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.day_net:first-child {
+  background-color: #fff;
+  color: #2563eb;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 12%);
+}
+
+.day_net:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.position_svg {
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.position_svg img {
+  height: auto;
+  width: 50%;
+}
+
+@media (max-width: 768px) {
+
+  .position_svg {
+    padding-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 70vh;
+  }
+
+  .position_svg img {
+    max-width: 100%;
+    max-height: 40vh;
+    object-fit: contain;
+    height: auto;
+  }
+}
+
+.Holding_main,
+.order-status {
+  padding: 1px 16px;
+  border-radius: 12px;
+  list-style: none;
+  background-color: rgba(5, 150, 35, 0.4);
+  font-size: small;
+  text-align: center;
+}
+
+.order-status.executed {
+  background-color: #e8f5ec;
+  color: #18753c;
+  text-transform: capitalize;
+}
+
+.order-status.missing {
+  background-color: #f1f3f5;
+  color: #6c757d;
+}
+
+@media (max-width: 767px) {
+  #buy-window {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 24px);
+    max-width: 420px;
+    margin: 0;
+    z-index: 1050;
+  }
+}
+
+.order-filter-btn {
+  min-height: 38px;
+  padding: 7px 20px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.order-filter-btn[aria-pressed="true"] {
+  background: #16894a;
+  border-color: #16894a;
+  color: #fff;
+}
+
+.fund-activity {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 20px;
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.fund-activity-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.fund-activity-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e8f8ef;
+  color: #16894a;
+  font-size: 12px;
+}
+
+.fund-activity-empty {
+  margin: auto 0;
+  padding: 16px 0;
+  color: #6c757d;
+  text-align: center;
+}

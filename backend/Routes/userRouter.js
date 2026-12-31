@@ -23,4 +23,8 @@ router.route("/login")
 router.route("/me")
 .get(middleware, userController.MeController);
 
+//google verification
+router.route("/google/auth")
+.post(userController.GoogleVerify);
+
 module.exports=router

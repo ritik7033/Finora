@@ -1,6 +1,5 @@
 const { Schema } = require("mongoose")
 
-
 const UserSchema = new Schema({
   name: {
     type: String,
@@ -11,21 +10,33 @@ const UserSchema = new Schema({
     type: String,
     required: true,
     unique: true,
-    trim: true
+    trim: true,
+    lowercase: true
+  },
+  googleId: {
+    type: String,
+    unique: true,
+    sparse: true
   },
   password: {
     type: String,
-    required: true,
+    required: function () {
+      return !this.googleId
+    }
   },
   isVerified: {
     type: Boolean,
     default: false
   },
   otpHash: {
-    type: String,
+    type: String
   },
   otpExpiresAt: {
     type: Date
+  },
+  otpAtempt: {
+    type: Number,
+    default: 0
   }
 });
 

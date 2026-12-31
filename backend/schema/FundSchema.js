@@ -4,8 +4,12 @@ const FundSchema = new Schema({
   userId: Schema.Types.ObjectId,
   Amount: {
     type: Number,
+      required: true,
     require: true,
-    default: 10000
+  },
+  opening_balance:{
+    type:Number,
+    default:10000
   }
 });
 
