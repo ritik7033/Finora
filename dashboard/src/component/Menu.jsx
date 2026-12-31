@@ -33,7 +33,7 @@ const Menu = () => {
       {},
       { withCredentials: true }
     );
-    window.location.href = `${import.meta.env.VITE_API_URL}/login`;
+    window.location.href ="https://finora-rqlo.vercel.app/login";
   };
 
   return (
